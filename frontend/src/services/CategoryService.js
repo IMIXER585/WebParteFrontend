@@ -1,6 +1,5 @@
 // src/services/CategoryService.js
 import axios from "axios";
-import { getAuthHeader } from "../Utils/Auth";
 
 const BASE_URL = "http://localhost:8080/api/ucv";
 
@@ -9,27 +8,23 @@ const BASE_URL = "http://localhost:8080/api/ucv";
  */
 const CategoryService = {
   getAll: async () => {
-    return axios.get(`${BASE_URL}/categoryList`, {
-      headers: getAuthHeader(),
-    });
+    return axios.get(`${BASE_URL}/categoryList`);
   },
 
   save: async (data) => {
     return axios.post(`${BASE_URL}/categorySave`, data, {
-      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      headers: { "Content-Type": "application/json" },
     });
   },
 
   update: async (id, data) => {
     return axios.put(`${BASE_URL}/categoryUpdate/${id}`, data, {
-      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      headers: { "Content-Type": "application/json" },
     });
   },
 
   delete: async (id) => {
-    return axios.delete(`${BASE_URL}/categoryDelete/${id}`, {
-      headers: getAuthHeader(),
-    });
+    return axios.delete(`${BASE_URL}/categoryDelete/${id}`);
   },
 };
 

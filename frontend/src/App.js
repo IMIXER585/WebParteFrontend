@@ -2,9 +2,9 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
+import Category from './components/Category/Category';
 
-// 🔹 Páginas (módulos principales)
-import CategoryTable from './components/CategoryTable'; // Tu módulo actual
+
 
 // 🔹 Aquí luego agregarás los demás módulos, ejemplo:
 // import DepartmentTable from './components/DepartmentTable';
@@ -32,8 +32,7 @@ function App() {
           <Route path="/" element={<h4>Bienvenido al panel 🧭</h4>} />
 
           {/* 🔹 Ruta para categorías */}
-          <Route path="/category" element={<CategoryTable />} />
-
+          <Route path="/category" element={<Category />} />
           {/* 🔹 Espacios reservados para tus demás módulos */}
           {/* <Route path="/department" element={<DepartmentTable />} /> */}
           {/* <Route path="/report" element={<ReportTable />} /> */}

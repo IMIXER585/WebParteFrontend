@@ -1,6 +1,6 @@
 // src/components/CategoryTable.jsx
 import React, { useEffect, useState } from "react";
-import CategoryService from "../services/CategoryService";
+import CategoryService from '../../../services/CategoryService';
 
 const CategoryTable = () => {
   const [categories, setCategories] = useState([]);

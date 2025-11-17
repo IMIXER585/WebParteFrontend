@@ -16,7 +16,7 @@ import java.util.function.Function;
 
 @Service
 public class JwtService {
-    private static final String SECRET_KEY = "2e48f8da20ccb954e501ae0c078a76e1b727cd7895f3f514d8da394105117578";
+    private static final String SECRET_KEY = "G2L/LD59exSe0V2iTk/E+iW8ZDBkkyEXJZ8ipNESTg0=";
 
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> extraClaims = new HashMap<>();

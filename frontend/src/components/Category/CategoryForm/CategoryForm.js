@@ -1,34 +1,29 @@
-// src/components/Category/CategoryForm/CategoryForm.jsx
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useState } from "react";
 import { toast } from "sonner";
 import CategoryService from "../../../services/CategoryService";
-import IconButton from "../../IconButton";
 import { MdAddCircle } from "react-icons/md";
 import { FaRegEdit, FaTrash, FaSave } from "react-icons/fa";
 
-/**
- * Formulario para registrar, actualizar y eliminar categorías.
- */
 function CategoryForm({ onCategoryChanged }) {
+  const [name, setName] = useState("");
   const [type, setType] = useState("");
-  const [prioritylevel, setPrioritylevel] = useState("");
-  const [category, setCategory] = useState("");
+  const [priorityLevel, setPriorityLevel] = useState("");
   const [description, setDescription] = useState("");
   const [updateId, setUpdateId] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
 
   const clearFields = () => {
+    setName("");
     setType("");
-    setPrioritylevel("");
-    setCategory("");
+    setPriorityLevel("");
     setDescription("");
     setUpdateId("");
     setIsUpdating(false);
   };
 
   const validateFields = () => {
-    if (!type || !prioritylevel || !category || !description) {
+    if (!name || !type || !priorityLevel || !description) {
       toast.error("Todos los campos son obligatorios.");
       return false;
     }
@@ -38,8 +33,15 @@ function CategoryForm({ onCategoryChanged }) {
   const handleSave = async (e) => {
     e.preventDefault();
     if (!validateFields()) return;
+
     try {
-      await CategoryService.save({ type, prioritylevel, category, description });
+      await CategoryService.save({
+        name,
+        type,
+        priorityLevel,
+        description
+      });
+
       toast.success("Categoría registrada correctamente.");
       clearFields();
       onCategoryChanged();
@@ -52,8 +54,15 @@ function CategoryForm({ onCategoryChanged }) {
     e.preventDefault();
     if (!updateId) return toast.error("Ingrese un ID para actualizar.");
     if (!validateFields()) return;
+
     try {
-      await CategoryService.update(updateId, { type, prioritylevel, category, description });
+      await CategoryService.update(updateId, {
+        name,
+        type,
+        priorityLevel,
+        description
+      });
+
       toast.success("Categoría actualizada correctamente.");
       clearFields();
       onCategoryChanged();
@@ -64,6 +73,7 @@ function CategoryForm({ onCategoryChanged }) {
 
   const handleDelete = async () => {
     if (!updateId) return toast.error("Ingrese un ID para eliminar.");
+
     try {
       await CategoryService.delete(updateId);
       toast.success("Categoría eliminada correctamente.");
@@ -78,17 +88,33 @@ function CategoryForm({ onCategoryChanged }) {
     <form onSubmit={isUpdating ? handleUpdate : handleSave}>
       <fieldset className="p-3 bg-light rounded border">
         <legend className="fw-bold">Gestión de Categorías</legend>
+
         <div className="row">
+
+          <div className="col-md-3">
+            <label>Nombre</label>
+            <input
+              className="form-control"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+
           <div className="col-md-3">
             <label>Tipo</label>
-            <input className="form-control" value={type} onChange={(e) => setType(e.target.value)} />
+            <input
+              className="form-control"
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+            />
           </div>
+
           <div className="col-md-3">
             <label>Nivel de prioridad</label>
             <select
               className="form-select"
-              value={prioritylevel}
-              onChange={(e) => setPrioritylevel(e.target.value)}
+              value={priorityLevel}
+              onChange={(e) => setPriorityLevel(e.target.value)}
             >
               <option value="">[Seleccionar]</option>
               <option value="Alto">Alto</option>
@@ -96,14 +122,7 @@ function CategoryForm({ onCategoryChanged }) {
               <option value="Bajo">Bajo</option>
             </select>
           </div>
-          <div className="col-md-3">
-            <label>Categoría</label>
-            <select className="form-select" value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="">[Seleccionar]</option>
-              <option value="Software">Software</option>
-              <option value="Hardware">Hardware</option>
-            </select>
-          </div>
+
           <div className="col-md-3">
             <label>Descripción</label>
             <input
@@ -112,27 +131,34 @@ function CategoryForm({ onCategoryChanged }) {
               onChange={(e) => setDescription(e.target.value)}
             />
           </div>
+
         </div>
 
         <div className="d-flex justify-content-center gap-3 mt-3">
-          <IconButton type="submit" className="btn btn-danger" icon={MdAddCircle}>
-            Registrar
-          </IconButton>
-          <IconButton
+          <button type="submit" className="btn btn-danger">
+            <MdAddCircle className="me-2" /> Registrar
+          </button>
+
+          <button
             type="button"
             className="btn btn-secondary"
-            icon={FaRegEdit}
             onClick={() => setIsUpdating(true)}
           >
-            Actualizar
-          </IconButton>
-          <IconButton type="button" className="btn btn-warning" icon={FaTrash} onClick={handleDelete}>
-            Eliminar
-          </IconButton>
+            <FaRegEdit className="me-2" /> Actualizar
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-warning"
+            onClick={handleDelete}
+          >
+            <FaTrash className="me-2" /> Eliminar
+          </button>
+
           {isUpdating && (
-            <IconButton type="submit" className="btn btn-success" icon={FaSave}>
-              Guardar cambios
-            </IconButton>
+            <button type="submit" className="btn btn-success">
+              <FaSave className="me-2" /> Guardar cambios
+            </button>
           )}
         </div>
       </fieldset>

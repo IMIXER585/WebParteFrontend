@@ -32,7 +32,12 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/ucv/authenticate",
                                 "/api/ucv/register",
-                                "/api/ucv/publictest"
+                                "/api/ucv/publictest",
+                                "/api/ucv/categoryList",
+        "/api/ucv/categorySave",
+        "/api/ucv/categoryUpdate/**",
+        "/api/ucv/categoryDelete/**"
+                                
                         ).permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
